@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Preference vs Work Type (Intern)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .hidden { display: none; }
+    .notice { color: #b00020; font-weight: bold; }
+    canvas { max-width: 900px; }
+  </style>
+</head>
+<body>
+
+<h2>Preference vs Work Type (Intern)</h2>
+
+<p><strong>Filters Applied:</strong></p>
+<ul>
+  <li>Work Type = Intern</li>
+  <li>Latitude &lt; 10</li>
+  <li>Country not starting with A, B, C, or D</li>
+  <li>Job Title: single word, &lt; 10 characters</li>
+  <li>Company Size &lt; 50,000</li>
+  <li>Salary &gt; $9,000</li>
+  <li>Experience = even number</li>
+  <li>Job Posting Month = odd</li>
+  <li>Sorted by count (descending)</li>
+</ul>
+
+<p id="timeNotice" class="notice hidden">
+  Chart is visible only between <strong>3 PM and 5 PM IST</strong>.
+</p>
+
+<canvas id="barChart" class="hidden"></canvas>
+
+<script>
+  // ---- TIME CHECK (IST) ----
+  function isISTTimeAllowed() {
+    const nowUTC = new Date();
+    const istOffset = 5.5 * 60; // minutes
+    const istTime = new Date(nowUTC.getTime() + istOffset * 60000);
+    const hours = istTime.getHours();
+    return hours >= 15 && hours < 17;
+  }
+
+  // ---- SAMPLE DATA (Replace with your final filtered data) ----
+  // Preference vs Count (already filtered & sorted desc)
+  const data = {
+    labels: ["Male", "Female", "Any"],
+    datasets: [{
+      label: "Intern",
+      data: [42, 31, 18],
+      backgroundColor: "#4e79a7"
+    }]
+  };
+
+  if (isISTTimeAllowed()) {
+    document.getElementById("barChart").classList.remove("hidden");
+
+    const ctx = document.getElementById("barChart").getContext("2d");
+    new Chart(ctx, {
+      type: "bar",
+      data: data,
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: true },
+          title: {
+            display: true,
+            text: "Preference vs Work Type (Intern)"
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: "Count" }
+          },
+          x: {
+            title: { display: true, text: "Preference" }
+          }
+        }
+      }
+    });
+
+  } else {
+    document.getElementById("timeNotice").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
